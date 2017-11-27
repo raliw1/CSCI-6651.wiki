@@ -13,3 +13,4 @@ Despite following these steps, if you are running a web server you must allow ac
 
 One way to do so is to capture known hostile IP addresses via a HoneyPot running on a separate host. The HoneyPot accepts no connections (other than inbound ssh from a few admin IP's). This host has no purpose other than to field port scans and attacks. The HoneyPot can be used to harvest known hostile IP's to create a real-time blacklist. The blacklist could be communicated to clients such as our web server above. The web server can block these IP's via Firewalld.
 
+We have created such a tool using Python, SQLite and a small shell script. 
