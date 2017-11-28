@@ -20,3 +20,6 @@ Suppose you were to create a HoneyPot. A server that served no purpose and was n
 Our goal is to create a database of known hostile IP addresses and distribute this "blacklist" to our clients. Potential clients include web servers looking to reduce their surface area of attack. The blacklist contains real IP's actively attacking hosts. In addition, our goal is to also provide a solution that automatically dropped connection attempts from blacklisted IP's to our clients.
 
 In short, we programmatically created a real-time blacklist of hostile IP's and provided the means for our clients to automatically protect themselves from these IP's.
+
+Next: [Architecture](https://github.com/raliw1/CSCI-6651/wiki/Architecture)
+
