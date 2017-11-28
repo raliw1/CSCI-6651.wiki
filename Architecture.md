@@ -32,7 +32,9 @@ Oct 23 01:29:58 99.44.189.175
 Nov 9 21:09:15 99.47.103.198
 ...
 ```
-This input file is then loaded into a SQLite database via the Python program [update_db.py](https://github.com/raliw1/CSCI-6651/blob/master/update_db.py) . The database is called `mydb` and contains a single TABLE called Hostile. This TABLE holds the Month/Day/Time/IP .
+Note that the shell script removes duplicate IP's.
+
+This input file is then loaded into a SQLite database via the Python program [update_db.py](https://github.com/raliw1/CSCI-6651/blob/master/update_db.py) . The database is stored in the file `/var/tmp/ip.db` and contains a single TABLE called Hostile. This TABLE holds the Month/Day/Time/IP .
 
 ```$ sqlite3 /var/tmp/ip.db 
 SQLite version 3.7.17 2013-05-20 00:56:22
