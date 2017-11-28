@@ -3,7 +3,7 @@
 ![Diagram 1](https://github.com/raliw1/CSCI-6651/blob/master/Diagram1.png)
 
 |   Host   | Program Name  | Function                                                    |
-| -------- |:-------------:| -----------------------------------------------------------:|
+|:--------:|:-------------:|:-----------------------------------------------------------:|
 | HoneyPot | get_ips.sh    | Fetches denials out of Firewalld log and creates input file |
 | HoneyPot | update_db.py  | Reads input file and loads contents into SQLite DB          |
 | HoneyPot | server.py     | Fields socket connections from client and transfers DB file |
