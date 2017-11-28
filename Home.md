@@ -1,9 +1,5 @@
 # Project: Dynamic Firewall
-## Table of Contents
-* [Home](https://github.com/raliw1/CSCI-6651/wiki)
-* [Architecture](https://github.com/raliw1/CSCI-6651/wiki/Architecture)
-
-### Overview/Motivation
+## Overview/Motivation
 There are many things you can do to properly harden a server that will be exposed to the internet. Among them:
 * Keep your operating system up-to-date and patched
 * Keep layered products like Apache, NGiNX, Tomcat, etc up-to-date and patched
