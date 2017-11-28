@@ -1,4 +1,4 @@
-ipset is a newish feature for Firewalld (released in v0.4). 
+ipset is a newish feature for Firewalld (released in v0.4). We tried using conventional block rules in iptables but these did not scale well beyond 20,000 or so rules. We had no issues once ipset was in place.
 
 To enable the feature, create an IPv4 list, with initial hash size of 4096 and a 1-month timeout. We kept the 1-month timeout even though our IP database had ~2 months worth of denied addresses. 
 ```
