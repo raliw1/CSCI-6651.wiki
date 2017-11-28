@@ -1,4 +1,4 @@
-## Problem Description
+## Project: Dynamic Firewall
 To properly harden a Linux server that will be exposed to the internet, there are many best practices you must follow. Among them:
 * keep your operating system up to date/patched
 * keep layered products like web servers (Apache/NGiNX/...) patched and up-to-date
