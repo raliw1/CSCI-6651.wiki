@@ -79,5 +79,14 @@ Note that both files are owned by avinash and cannot be read or modified by anyo
 ```
 $ sudo systemctl restart sshd
 ```
+## Installed Python3
+We did this on the HoneyPot and for the clients.
+```
+$ sudo yum -y groupinstall development
+$ sudo yum -y install https://centos7.iuscommunity.org/ius-release.rpm
+$ sudo yum -y install python36u
+$ sudo yum -y install python36u-pip
+$ sudo yum -y install python36u-devel
+```
 
 Next: [Firewalld Configuration](https://github.com/raliw1/CSCI-6651/wiki/Firewalld-Configuration)
