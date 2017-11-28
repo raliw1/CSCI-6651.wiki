@@ -14,3 +14,15 @@ Use the Linux command useradd to create our user accounts:
 # useradd -d /home/avinash -c "Avinash Konatala" -m avinash
 ```
 
+## Installed ssh public keys
+```
+$ mkdir /home/avinash/.ssh
+$ touch /home/avinash/.ssh/authorized_keys
+
+$ mkdir /home/rra/.ssh
+$ touch/home/rra/.ssh/authorized_keys
+```
+
+
+
+
