@@ -1,4 +1,7 @@
-## Software Architecture
+# Architecture
+
+
+
 Our solution consists of a client piece and a server piece. The server is the HoneyPot and is configured to listen only for inbound ssh connections from a handful of administrator IP addresses. Otherwise, it accepts no inbound connections. All connection attempts aside from admin ssh connections are denied and logged by Firewalld.
 
 A firewall log in /var/log/messages will look like this:
