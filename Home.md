@@ -11,7 +11,7 @@ There are many things you can do to properly harden a server that will be expose
 * Require users to use sudo to run privileged commands
 * Configure system logging and log rotation to capture all events, ideally log to a remote server
 * Disable all services except those necessary for the server to function
-* Use a firewall/DMZ
+* Use a firewall and place the server on a DMZ
  
 Despite following these and other steps, a public server is still vulnerable to attack. If you are running a public web server, for example, you must allow access to TCP ports 80 and 443 for HTTP and HTTPS. Any weakness in your web software will be exploited. Is there a way to minimize your exposure to known hostile parties?
 
