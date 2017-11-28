@@ -14,7 +14,7 @@ Our solution consists of the following programs:
 
 ## Program Details
 
-The HoneyPot and is a Linux host configured to listen only for inbound ssh connections from a handful of administrator IP addresses. Otherwise, it accepts no inbound connections. All connection attempts aside from admin ssh connections are denied and logged to /var/log/messages.
+Our HoneyPot is a Linux host configured to listen only for inbound ssh connections from a handful of administrator IP addresses. Otherwise, it accepts no inbound connections. All connection attempts aside from admin ssh connections are denied and logged to /var/log/messages.
 
 A denial looks like this in the log:
 
@@ -22,7 +22,7 @@ A denial looks like this in the log:
 
 We are interested in the Date, Time, and source IP address of the connection.
 
-A shell script on the HoneyPot called `get_ips.sh` runs out of cron and creates the input text file `/tmp/hostile_ips.txt` which contains the date/time/IP address of the attacking hosts. Running this periodically out of cron ensures that the input data is fresh.
+A shell script on the HoneyPot called [get_ips.sh](https://github.com/raliw1/CSCI-6651/blob/master/get_ips.sh) runs out of cron every hour and parses `/var/log/messages`. It creates the text file `/tmp/hostile_ips.txt` which contains the date/time/IP address of the attacking hosts.
 
 The parsed text file will look like this:
 
@@ -32,7 +32,7 @@ Oct 23 01:29:58 99.44.189.175
 Nov 9 21:09:15 99.47.103.198
 ...
 ```
-This data is then loaded into a SQLite database via the Python program `update_db.py` . The database is called `mydb` and contains a single TABLE called Hostile. This TABLE holds the Month/Day/Time/IP .
+This input file is then loaded into a SQLite database via the Python program [update_db.py](https://github.com/raliw1/CSCI-6651/blob/master/update_db.py) . The database is called `mydb` and contains a single TABLE called Hostile. This TABLE holds the Month/Day/Time/IP .
 
 ```$ sqlite3 /var/tmp/ip.db 
 SQLite version 3.7.17 2013-05-20 00:56:22
