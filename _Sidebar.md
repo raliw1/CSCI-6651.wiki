@@ -1,3 +1,5 @@
 * [Home](https://github.com/raliw1/CSCI-6651/wiki)
 * [Architecture](https://github.com/raliw1/CSCI-6651/wiki/Architecture)
 * [HoneyPot Configuration](https://github.com/raliw1/CSCI-6651/wiki/HoneyPot-Configuration)
+* [Firewalld Configuration](https://github.com/raliw1/CSCI-6651/wiki/Firewalld-Configuration)
+* 
