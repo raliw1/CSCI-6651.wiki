@@ -46,5 +46,5 @@ sqlite>
 ```
 The decision to use a database instead of a flat text file was to give us flexibility on the client side. i.e., some clients might only want to block IP's seen in the wild over the last 30 days.
 
-## System Architecture
-This solution is Linux-centric. client.py could be used on non-Linux operating systems provided the destination for the IP list is modified. server
+
+Next: [HoneyPot Configuration](https://github.com/raliw1/CSCI-6651/wiki/HoneyPot-Configuration)
