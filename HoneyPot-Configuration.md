@@ -13,6 +13,17 @@ Use the Linux command useradd to create our user accounts:
 # useradd -d /home/avinash -c "Avinash Konatala" -m avinash
 ```
 
+## Allow both users to sudo
+Add both users to the wheel group 
+```
+$ grep wheel /etc/group
+wheel:x:10:avinash,rra
+```
+ And uncomment the following in /etc/sudoers (edit via /sbin/visudo) 
+```
+%wheel	ALL=(ALL)	ALL
+```
+
 ## Installed ssh public keys
 ```
 $ mkdir /home/avinash/.ssh
@@ -32,22 +43,39 @@ $ chmod 600 /home/rra/.ssh/authorized_keys
 $ chmod 600 /home/avinash/.ssh/authorized_keys
 ```
 
-## Disabled root logins in sshd
+## Disabled root login and password auth in /etc/sshd/sshd_config
 ```
-# grep RootLogin /etc/ssh/sshd_config
 PermitRootLogin no
+PasswordAuthentication no
+```
+## Change default ssh port
+For some security by obscurity, we changed the default ssh TCP port:
+In /etc/ssh/sshd_config, we changed
+```
+Port 22
+```
+to
+```
+Port 45678
 ```
 
-## Allow both users to sudo
-Add both users to the wheel group 
+Since we only allow ssh key auth, we installed our ssh public keys on the honeypot. Public keys are installed in ~/.ssh/authorized_keys
+
 ```
-$ grep wheel /etc/group
-wheel:x:10:avinash,rra
-```
- And uncomment the following in /etc/sudoers (edit via /sbin/visudo) 
-```
-%wheel	ALL=(ALL)	ALL
+$ cat /home/avinash/.ssh/authorized_keys 
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCXlYljY4eKMqh2hFGzHFXhYmPAMq8YAy31tX29MIg9+YlqYZRT04oAoklSTiCZ855PRkBa3i9JqtL/nQbwazxpjnjJm+dVd+5eLsToqkGxT4MJdIvZ+i9e+Al4mSbDEjRC8ewSOiFjdwncbOEuv6EdEB5KJrrptqnd9LfJc++j+DCPEFSeWlFIo7mDrxT9rCVobFH8zgs/GULS3x0dtdwSV7NM27zggCw63j7hYvyT1ID21hhIvh4qb/wyZXSiw0b7TWDewZU43ZdSTp+cQBvvJ9NdcQnRqiDk1QHaajb0XH7XzIVKCgkGsXfYVc0wERLtp/Vwr2QCwwJOwA+jooZ7 avinash@host
 ```
 
+Note the permissions on the directory and ssh files:
+```
+$ ls -ld /home/avinash/.ssh
+drwx------. 2 avinash avinash 29 Oct  9 03:30 /home/avinash/.ssh
 
+[jba@ip-172-31-30-231 ~]$ ls -l /home/avinash/.ssh/authorized_keys
+-rw-------. 1 avinash avinash 393 Oct  9 03:30 authorized_keys
+```
+Note that both files are owned by avinash and cannot be read or modified by anyone else. The same process was repeated for user rra. To enable the changes we made to sshd, we need to restart sshd: 
+```
+$ sudo systemctl restart sshd
+```
 
