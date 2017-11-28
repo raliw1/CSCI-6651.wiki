@@ -3,6 +3,7 @@ The HoneyPot is a vanilla CentOS 7 installation. Any customizations performed ar
 
 ## Updated the operating system
 Use yum to apply all patches to CentOS:
+
 ```# yum update```
 
 ## Created user accounts
