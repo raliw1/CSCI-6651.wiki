@@ -43,7 +43,8 @@ $ chmod 600 /home/rra/.ssh/authorized_keys
 $ chmod 600 /home/avinash/.ssh/authorized_keys
 ```
 
-## Disabled root login and password auth in /etc/sshd/sshd_config
+## Disabled root login and password auth
+In /etc/sshd/sshd_config :
 ```
 PermitRootLogin no
 PasswordAuthentication no
@@ -58,7 +59,7 @@ to
 ```
 Port 45678
 ```
-
+## Configure ssh for each user
 Since we only allow ssh key auth, we installed our ssh public keys on the honeypot. Public keys are installed in ~/.ssh/authorized_keys
 
 ```
