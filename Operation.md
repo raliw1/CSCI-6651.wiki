@@ -27,6 +27,6 @@ At the bottom of every hour we update the SQLite DB containing the Mon/Day/Time/
 ```
 30 * * * * root /usr/local/sbin/update_db.py
 ```
-This updates the database which we store in '/var/tmp/ip.db' .
+This updates the database which we store in `/var/tmp/ip.db` .
 
-
+Next:[Client Configuration]()
