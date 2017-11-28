@@ -28,7 +28,18 @@ Oct 23 01:29:58 99.44.189.175
 Nov 9 21:09:15 99.47.103.198
 ...
 ```
-This data is then loaded into a SQLite database via the Python program `update_db.py` .
+This data is then loaded into a SQLite database via the Python program `update_db.py` . The database is called `mydb` and contains a single TABLE called Hostile. This TABLE holds the Month/Day/Time/IP .
+
+```$ sqlite3 /var/tmp/ip.db 
+SQLite version 3.7.17 2013-05-20 00:56:22
+Enter ".help" for instructions
+Enter SQL statements terminated with a ";"
+sqlite> .tables
+Hostile
+sqlite> .schema
+CREATE TABLE Hostile (mon text, day text, time text, ip text, UNIQUE(ip));
+sqlite> 
+```
 
 ## System Architecture
 This solution is Linux-centric. client.py could be used on non-Linux operating systems provided the destination for the IP list is modified. server
