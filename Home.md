@@ -17,9 +17,9 @@ Despite following these and other steps, a public server is still vulnerable to 
 
 Suppose you were to create a HoneyPot. A server that served no purpose and was not advertised in any way. No DNS entries to lead people there. Any traffic directed at this host was either by error or, more likely, by people or bots scanning the host for vulnerabilities. Running a HoneyPot and logging all connection attempts is an excellent way to harvest known hostile IP addresses.
 
-Our goal is to create a database of known hostile IP addresses and distribute this "blacklist" to our clients. Potential clients include web servers looking to reduce their surface area of attack. The blacklist contains real IP's actively attacking hosts. In addition, our goal is to also provide a solution that automatically dropped connection attempts from blacklisted IP's to our clients.
+Our goal is to create a database of known hostile IP addresses and distribute this "blacklist" to our clients. Potential clients include web servers looking to reduce their surface area of attack. The blacklist contains real IP's actively attacking hosts. In addition, our client program automatically drops connection attempts from blacklisted IP's.
 
-In short, we programmatically created a real-time blacklist of hostile IP's and provided the means for our clients to automatically protect themselves from these IP's.
+In short, we programmatically create a real-time blacklist of hostile IP's which are automatically denied by clients.
 
 Next: [Architecture](https://github.com/raliw1/CSCI-6651/wiki/Architecture)
 
