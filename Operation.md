@@ -8,3 +8,23 @@ Nov 26 20:03:53 luigi kernel: FINAL_REJECT: IN=eth0 OUT= MAC=76:db:31:2d:76:4c:c
 Nov 26 20:04:10 luigi kernel: FINAL_REJECT: IN=eth0 OUT= MAC=76:db:31:2d:76:4c:cc:e1:7f:a8:1b:f0:08:00 SRC=190.216.204.14 DST=67.205.131.5 LEN=52 TOS=0x00 PREC=0x00 TTL=117 ID=23958 DF PROTO=TCP SPT=63124 DPT=445 WINDOW=8192 RES=0x00 SYN URGP=0 
 Nov 26 20:04:48 luigi kernel: FINAL_REJECT: IN=eth0 OUT= MAC=76:db:31:2d:76:4c:cc:e1:7f:a8:17:f0:08:00 SRC=41.32.63.165 DST=67.205.131.5 LEN=52 TOS=0x00 PREC=0x00 TTL=112 ID=31798 DF PROTO=TCP SPT=53252 DPT=445 WINDOW=8192 RES=0x00 SYN URGP=0
 ```
+
+We added the following in `/etc/crontab` to generate a new list of hostile IP's every 15 minutes:
+```
+*/15 * * * * root /usr/local/sbin/get_ips.sh
+```
+The get_ips.sh shell script is one line of code which parses each denial to the following:
+```
+Nov 23 13:35:27 101.108.95.120
+Nov 20 04:47:09 101.108.95.4
+Nov 10 22:13:09 101.109.106.178
+Nov 13 08:13:53 101.109.120.28
+Nov 15 09:34:29 101.109.137.107
+Nov 17 14:33:14 101.109.164.54
+...
+```
+
+
+
+
+
