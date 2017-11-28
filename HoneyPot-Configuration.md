@@ -1,4 +1,4 @@
-The HoneyPot is a vanilla CentOS 7 installation. Any customizations performed are listed below.
+The HoneyPot is a vanilla CentOS 7 installation installed on a [Digital Ocean Droplet](https://www.digitalocean.com/products/compute/). Any customizations performed are listed below.
 
 ## Updated the operating system
 Use yum to apply all patches to CentOS:
