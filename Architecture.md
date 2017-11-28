@@ -5,15 +5,14 @@ A firewall log in /var/log/messages will look like this:
 
 ```Nov 26 01:22:40 luigi kernel: FINAL_REJECT: IN=eth0 OUT= MAC=76:db:31:2d:76:4c:cc:e1:7f:a8:1b:f0:08:00 SRC=114.36.208.71 DST=67.205.131.5 LEN=52 TOS=0x00 PREC=0x00 TTL=112 ID=16169 DF PROTO=TCP SPT=55955 DPT=445 WINDOW=8192 RES=0x00 SYN URGP=0```
 
-The program on the HoneyPot called get_ips.sh runs out of cron and creates the text file /tmp/hostile_ips.txt which contains the date/time/IP address of the attacking hosts:
+A shell script on the HoneyPot called get_ips.sh runs out of cron and creates the input text file /tmp/hostile_ips.txt which contains the date/time/IP address of the attacking hosts. Running this periodically out of cron ensures that the input data is fresh.
 
 ```Nov 10 01:56:50 99.250.42.68
 Nov 12 12:59:15 99.41.195.129
 Oct 23 01:29:58 99.44.189.175
 Nov 9 21:09:15 99.47.103.198
 ```
-
-
+This data is then loaded into a SQLite database via the Python program update_db.py .
 
 ## System Architecture
 This solution is Linux-centric. client.py could be used on non-Linux operating systems provided the destination for the IP list is modified. server
