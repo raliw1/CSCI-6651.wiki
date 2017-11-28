@@ -2,6 +2,8 @@
 
 ![Diagram 1](https://github.com/raliw1/CSCI-6651/blob/master/Diagram1.png)
 
+Our solution consists of the following programs:
+
 |   Host   | Program Name    | Function                                                    |
 |:---------|:---------------:|:------------------------------------------------------------|
 | HoneyPot | `get_ips.sh`    | Fetches denials out of Firewalld log and creates input file |
@@ -9,6 +11,8 @@
 | HoneyPot | `server.py`     | Fields socket connections from client and transfers DB file |
 | Client   | `fw_update3.py` | Reads DB/creates and applies iptables deny rules            |
 | Client   | `client.py`     | Fetches latest SQLite DB from HoneyPot                      |
+
+## Program Details
 
 The HoneyPot and is a Linux host configured to listen only for inbound ssh connections from a handful of administrator IP addresses. Otherwise, it accepts no inbound connections. All connection attempts aside from admin ssh connections are denied and logged to /var/log/messages.
 
