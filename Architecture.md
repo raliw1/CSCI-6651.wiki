@@ -44,6 +44,7 @@ sqlite> .schema
 CREATE TABLE Hostile (mon text, day text, time text, ip text, UNIQUE(ip));
 sqlite> 
 ```
+The decision to use a database instead of a flat text file was to give us flexibility on the client side. i.e., some clients might only want to block IP's seen in the wild over the last 30 days.
 
 ## System Architecture
 This solution is Linux-centric. client.py could be used on non-Linux operating systems provided the destination for the IP list is modified. server
