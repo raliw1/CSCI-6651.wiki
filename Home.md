@@ -1,6 +1,7 @@
 # Project: Dynamic Firewall
 ## Table of Contents
 * [Home](https://github.com/raliw1/CSCI-6651/wiki)
+* [Architecture](https://github.com/raliw1/CSCI-6651/wiki/Architecture)
 
 To properly harden a Linux server that will be exposed to the internet, there are many best practices you must follow. Among them:
 * keep your operating system up to date/patched
