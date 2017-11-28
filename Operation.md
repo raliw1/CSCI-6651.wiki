@@ -29,4 +29,22 @@ At the bottom of every hour we update the SQLite DB containing the Mon/Day/Time/
 ```
 This updates the database which we store in `/var/tmp/ip.db` .
 
-Next:[Client Configuration]()
+Every hour, `client.py` executes on the client and copies the database to its own `/var/tmp` directory. Some thirty minutes later, this database is read and any IP's not already denied by Firewalld are added.
+
+The denials are not logged, just dropped. We can view the connection attempts by using a packet sniffer. Tcpdump on the client shows the following. Tests include pinging the client from a blocked host and also telnetting to port 80:
+```
+# tcpdump -n -i enp0s8 not port 22
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on enp0s8, link-type EN10MB (Ethernet), capture size 262144 bytes
+14:24:08.051185 IP 192.168.56.104 > 192.168.56.109: ICMP echo request, id 1645, seq 1, length 64
+14:24:09.051643 IP 192.168.56.104 > 192.168.56.109: ICMP echo request, id 1645, seq 2, length 64
+14:24:10.051710 IP 192.168.56.104 > 192.168.56.109: ICMP echo request, id 1645, seq 3, length 64
+14:24:11.051406 IP 192.168.56.104 > 192.168.56.109: ICMP echo request, id 1645, seq 4, length 64
+...
+14:25:28.389307 IP 192.168.56.104.34478 > 192.168.56.109.http: Flags [S], seq 260257384, win 29200, options [mss 1460,sackOK,TS val 77964800 ecr 0,nop,wscale 7], length 0
+14:25:29.392272 IP 192.168.56.104.34478 > 192.168.56.109.http: Flags [S], seq 260257384, win 29200, options [mss 1460,sackOK,TS val 77965804 ecr 0,nop,wscale 7], length 0
+14:25:31.396232 IP 192.168.56.104.34478 > 192.168.56.109.http: Flags [S], seq 260257384, win 29200, options [mss 1460,sackOK,TS val 77967808 ecr 0,nop,wscale 7], length 0
+```
+Note there are no ICMP echo replies sent and also no SYN-ACK packets sent. The connections are simply ignored.
+
+Next: [Reflection]()
