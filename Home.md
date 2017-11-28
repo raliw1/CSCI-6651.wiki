@@ -3,19 +3,21 @@
 * [Home](https://github.com/raliw1/CSCI-6651/wiki)
 * [Architecture](https://github.com/raliw1/CSCI-6651/wiki/Architecture)
 
-### Overview
-To properly harden a Linux server that will be exposed to the internet, there are many best practices you must follow. Among them:
-* keep your operating system up to date/patched
-* keep layered products like web servers (Apache/NGiNX/...) patched and up-to-date
-* disable root logins via ssh, use keys, disable password auth
+### Overview/Motivation
+There are many things you can do to properly harden a server that will be exposed to the internet. Among them:
+* keep your operating system up-to-date and patched
+* keep layered products like Apache, NGiNX, Tomcat, etc up-to-date and patched
+* disable root logins via ssh, use keys, disable password auth, limit remote access to certain IP's or networks
 * require users to use sudo to run privileged commands
-* limit remote admin access a limited number of hosts or networks
-* configure system logging and log rotation to capture all events, ideally a system logs will be sent to a remote server
-* disable all services except those absolutely necessary for the server's function
-* use a firewall/packet filter
+* configure system logging and log rotation to capture all events, ideally log to a remote server
+* disable all services except those necessary for the server to function
+* use a firewall/DMZ
+* ...
  
-Despite following these steps, if you are running a web server you must allow access to TCP ports 80 and 443 for HTTP and HTTPS. Is there a way to minimize your exposure to known hostile parties?
+Despite following these and other steps, a public server is still vulnerable to attack. If you are running a public web server, for example, you must allow access to TCP ports 80 and 443 for HTTP and HTTPS. Is there a way to minimize your exposure to known hostile parties?
 
-One way to do so is to capture known hostile IP addresses via a HoneyPot running on a separate host. The HoneyPot accepts no connections (other than inbound ssh from a few admin IP's). This host has no purpose other than to field port scans and attacks. The HoneyPot can be used to harvest known hostile IP's to create a real-time blacklist. The blacklist could be communicated to clients such as our web server above. The web server can block these IP's via Firewalld.
+Suppose you were to create a HoneyPot. A server that served no purpose and was not advertised in any way. No DNS entries to lead people there. Any traffic directed at this host was either by error or, more likely, by people or bots scanning the host for vulnerabilities. Running a HoneyPot and logging all connection attempts is an excellent way to harvest known hostile IP addresses.
 
-We have created such a tool using Python, SQLite and a small shell script. 
+Our goal is to create a database of known hostile IP addresses and distribute this "blacklist" to our clients. Potential clients include web servers looking to reduce their surface area of attack. The blacklist contains real IP's actively attacking hosts. In addition, our goal is to also provide a solution that automatically dropped connection attempts from blacklisted IP's to our clients.
+
+In short, we programmatically created a real-time blacklist of hostile IP's and provided the means for our clients to automatically protect themselves from these IP's.
