@@ -2,12 +2,13 @@
 
 ![Diagram 1](https://github.com/raliw1/CSCI-6651/blob/master/Diagram1.png)
 
-|   Host   | Program Name  | Function                                                    |
-|:---------|:-------------:|:------------------------------------------------------------|
+|   Host   | Program Name    | Function                                                    |
+|:---------|:---------------:|:------------------------------------------------------------|
 | HoneyPot | `get_ips.sh`    | Fetches denials out of Firewalld log and creates input file |
-| HoneyPot | update_db.py  | Reads input file and loads contents into SQLite DB          |
-| HoneyPot | server.py     | Fields socket connections from client and transfers DB file |
-
+| HoneyPot | `update_db.py`  | Reads input file and loads contents into SQLite DB          |
+| HoneyPot | `server.py`     | Fields socket connections from client and transfers DB file |
+| Client   | `fw_update3.py` | Reads DB/creates and applies iptables deny rules            |
+| Client   | `client.py`     | Fetches latest SQLite DB from HoneyPot                      |
 
 Our solution consists of a client piece and a server piece. The server is the HoneyPot and is configured to listen only for inbound ssh connections from a handful of administrator IP addresses. Otherwise, it accepts no inbound connections. All connection attempts aside from admin ssh connections are denied and logged by Firewalld.
 
